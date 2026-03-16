@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora de Peso da Parede de Concreto</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Verdana;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+}
+
+.container{
+background:rgba(0,0,0,0.35);
+backdrop-filter:blur(8px);
+padding:40px;
+border-radius:20px;
+width:380px;
+box-shadow:0 20px 40px rgba(0,0,0,0.5);
+}
+
+h1{
+text-align:center;
+margin-bottom:25px;
+font-size:22px;
+}
+
+label{
+display:block;
+margin-top:15px;
+}
+
+input{
+width:100%;
+padding:10px;
+border:none;
+border-radius:8px;
+margin-top:5px;
+font-size:15px;
+}
+
+button{
+width:100%;
+margin-top:20px;
+padding:12px;
+border:none;
+border-radius:10px;
+font-size:16px;
+font-weight:bold;
+background:linear-gradient(90deg,#00c9ff,#92fe9d);
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.resultado{
+margin-top:20px;
+text-align:center;
+font-size:18px;
+font-weight:bold;
+}
+
+.volume{
+font-size:15px;
+opacity:0.8;
+text-align:center;
+}
+
+.info{
+font-size:13px;
+text-align:center;
+margin-top:15px;
+opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Peso da Parede de Concreto</h1>
+
+<label>Comprimento (m)</label>
+<input type="number" id="comprimento" step="0.01">
+
+<label>Altura (fixa)</label>
+<input type="number" id="altura" value="2.6" readonly>
+
+<label>Espessura (m)</label>
+<input type="number" id="espessura" step="0.01" value="0.1">
+
+<button onclick="calcular()">Calcular Peso</button>
+
+<div class="volume" id="volume"></div>
+<div class="resultado" id="resultado"></div>
+
+<div class="info">
+Pressione ENTER para calcular<br>
+ENTER novamente para novo cálculo
+</div>
+
+</div>
+
+<script>
+
+let calculado = false;
+
+function calcular(){
+
+let comprimento = parseFloat(document.getElementById("comprimento").value);
+let altura = 2.6;
+let espessura = parseFloat(document.getElementById("espessura").value);
+
+if(!comprimento){
+alert("Digite o comprimento");
+return;
+}
+
+let densidade = 2.5;
+
+let volume = comprimento * altura * espessura;
+let peso = volume * densidade;
+
+document.getElementById("volume").innerHTML =
+"Volume da parede: " + volume.toFixed(3) + " m³";
+
+document.getElementById("resultado").innerHTML =
+"Peso estimado: " + peso.toFixed(3) + " toneladas";
+
+calculado = true;
+
+}
+
+function limpar(){
+
+document.getElementById("comprimento").value = "";
+document.getElementById("resultado").innerHTML = "";
+document.getElementById("volume").innerHTML = "";
+
+calculado = false;
+
+document.getElementById("comprimento").focus();
+
+}
+
+document.addEventListener("keydown", function(event){
+
+if(event.key === "Enter"){
+
+event.preventDefault();
+
+if(!calculado){
+calcular();
+}else{
+limpar();
+}
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
